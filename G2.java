@@ -1,4 +1,4 @@
-// Breadth first search 
+// Breadth first search -> Go to the first visited neighbour 
 import java.util.*;
 class graph 
 {

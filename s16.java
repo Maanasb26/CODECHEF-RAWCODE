@@ -1,56 +1,29 @@
-// first negative in every window element 
-// input : -1,2,-3,6,-5,-4,1,2
-import java.util.*;
 public class s16 {
-    public static ArrayList <Integer> negative (int arr[], int n , int k)
+    public static String moveallhash (String s1)
     {
-        ArrayList <Integer>sol = new ArrayList<>();
-        Queue <Integer> q = new LinkedList<>();
-
-        int i =0;
-        int j =0;
-        while (j<n)
+        if(s1.isEmpty())
         {
-            // Add the negative elements to the queue 
-            if(arr[j]<0)
-            {
-                q.add(arr[j]);
-            }
-            
-
-            if(j-i + 1 ==k)
-            {
-
-                if(q.isEmpty())
-                {
-                    sol.add(0);
-                }
-                else
-                {
-                    sol.add(q.peek());
-                }
-
-
-                if(!q.isEmpty() && q.peek() == arr[i])
-                {
-                    q.poll();
-                }
-                i++;
-            }
-
-            j++;
+            return null;
         }
-        return sol;
+
+        StringBuilder hashes = new StringBuilder();
+        StringBuilder others = new StringBuilder();
+        for (char ch : s1.toCharArray())
+        {
+            if(ch == '#')
+            {
+                hashes.append(ch);
+            }
+            else{
+                others.append(ch);
+            }
+        }
+
+        return hashes.append(others).toString();
+
     }
-
-    public static void main (String args [])
-    {
-        int arr [] = {-1,2,-3,6,-5,-4,1,2};
-        int n = arr.length;
-        int k = 3;
-
-        ArrayList <Integer> ans = negative(arr, n, k);
-
+    public static void main(String[] args) {
+        String ans = moveallhash("#Placed #Capgemini #11LPA # Maanas Brahme ");
         System.out.println(ans);
     }
 }

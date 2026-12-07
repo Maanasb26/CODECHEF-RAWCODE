@@ -1,52 +1,45 @@
-// n = lenght of the array;
-// s = target sum; 
 import java.util.*;
 public class s15 {
-    public static ArrayList <Integer> sumindex (int arr [], int n, int s )
+    public static String Stringompression (String s1)
     {
-        ArrayList <Integer> sol = new ArrayList<>();
+        StringBuilder ans = new StringBuilder();
 
-        int currentsum =0;
+        HashMap <Character, Integer> map = new HashMap<>();
 
-        int i =0; 
-        int j =0;
-
-        while (j<n)
+        for(char ch : s1.toCharArray())
         {
-            currentsum = currentsum + arr[j];
-
-            while (currentsum >s && i < j)
+            if(map.containsKey(ch))
             {
-                currentsum = currentsum - arr[i];
-                i++;
+                map.put(ch, map.getOrDefault(ch, 0)+1);
             }
-
-
-            if(currentsum == s)
+            else
             {
-                sol.add(i+1);
-                sol.add(j+1);
-
-                return sol;
+                map.put(ch,1);
             }
-            j++;
         }
 
-        sol.add(-1);
-        return  sol;
+        for(char key : map.keySet())
+        {
+            ans.append(key);
+            if(map.get(key)>1)
+            {
+                ans.append(map.get(key));
+            }
+            
+        }
+
+        return ans.toString();
+
         
-    } 
+    }
 
     public static void main (String args [])
     {
-        int arr [] =  {1,2,3,5,7};
+        String result = Stringompression("abbccc");
+        System.out.println(result);
 
-        int n = arr.length;
-        int s = 15;
-
-        ArrayList <Integer> ans = sumindex(arr,n,s);
-
-        System.out.println(ans);
-
+        
     }
+
+
 }

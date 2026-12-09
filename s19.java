@@ -1,38 +1,31 @@
-//Longest Substring With At Most K Distinct Characters
-
-import java.util.HashMap;
-
 public class s19 {
-    public static void main(String[] args) {
-        String s1 = "aaabbccd";
+    public static int solution (String s1)
+    {
+        int level =0;
+        int maxlevel=0;
 
-        HashMap <Character, Integer> map = new HashMap<>();
-        int k =2;
-        int maxlenght = 0;
-
-        int i =0;
-        int j =0;
-
-        for( j =0; j<s1.length(); j++)
+        for(char ch : s1.toCharArray())
         {
-            map.put(s1.charAt(j), map.getOrDefault(s1.charAt(j),0)+1);
-
-            while(map.size()>k)
+            if(ch == '(')
             {
-                map.put(s1.charAt(i), map.getOrDefault(s1.charAt(i),0)-1);
-
-                if(map.get(s1.charAt(i))==0)
-                {
-                    map.remove(s1.charAt(i));
-                }
-
-                i++;
+                level++;
+                maxlevel = Math.max(maxlevel, level);
             }
-
-            maxlenght = Math.max(maxlenght, j-i+1);
+            else if (ch == ')')
+            {
+                level--;
+            }
         }
 
+        return maxlevel;
+    }
 
-        System.out.println(maxlenght);
+    public static void main (String args [])
+    {
+        String s1 = "(1+(2*3)+((8)/4))+1";
+
+        int maxlevel = solution(s1);
+
+        System.out.println(maxlevel);
     }
 }
